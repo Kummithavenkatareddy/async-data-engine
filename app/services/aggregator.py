@@ -15,9 +15,18 @@ async def  get_city_data(city : str, session):
         news.get_news(city)
         )
     
+    weather_data = results[0]
+    crypto_data = results[1]
+    news_data = results[2]
+
+    weather_summary= weather_data['weather']
+    crypto_summary= crypto_data
+    news_articles= news_data['articles']
+    news_summary = news_articles[0]
+
     return {
         "location" : city,
-        "weather" : results[0],
-        "crypto" : results[1],
-        "news" : results[2]
+        "weather" : weather_summary,
+        "crypto" : crypto_summary,
+        "news" : news_summary
     }
