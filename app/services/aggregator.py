@@ -26,7 +26,7 @@ async def  get_city_data(city : str, session):
     for i in range(5):
         news_summary[i] = news_articles[i]['description']
     crypto_summary['coin'] = list(crypto_data.keys())[0]
-    crypto_summary['value'] = crypto_data[crypto_summary['coin(INR)']]["inr"]
+    crypto_summary['value'] = crypto_data[crypto_summary['coin']]["inr"]
     
     return {
         "location" : city,
